@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions · Nimbus dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* >>> PASTE assets/dash.css HERE (whole file, unchanged) <<< */
+</style>
+</head>
+<body>
+<div class="d-app">
+
+  <!-- ===== brand + account switcher (top-left) ===== -->
+  <div class="d-brandbar">
+    <svg class="logo" viewBox="0 0 34 18" fill="currentColor"><rect x="0" y="4" width="22" height="14" rx="7"/><rect x="15" y="8" width="19" height="10" rx="5" opacity=".75"/></svg>
+    <div class="d-account">Default account (8f3…)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg></div>
+  </div>
+
+  <!-- ===== top bar ===== -->
+  <header class="d-topbar">
+    <div class="d-crumbs"></div>
+    <div class="d-top-actions">
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.9 5.8L20 10l-5 3.6L16.5 20 12 16.5 7.5 20 9 13.6 4 10l6.1-1.2z"/></svg>Ask AI</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg>Support</a>
+      <a href="#" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></a>
+      <a href="#" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+    </div>
+  </header>
+
+  <!-- ===== sidebar ===== -->
+  <nav class="d-sidebar">
+    <div class="d-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Quick search...<kbd>Ctrl K</kbd></div>
+    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Account home</a>
+    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>Recents<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Domains<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Observability <span class="d-badge">New</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
+    <div class="d-nav-label">Build</div>
+    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Compute<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
+    <div class="d-nav-sub">
+      <a class="d-nav-item on" href="#">Functions</a>
+      <a class="d-nav-item" href="#">Observability</a>
+      <a class="d-nav-item" href="#">Containers</a>
+      <a class="d-nav-item" href="#">Queues</a>
+      <a class="d-nav-item" href="#">Workflows</a>
+      <a class="d-nav-item" href="#">VPC <span class="d-badge">Beta</span></a>
+      <a class="d-nav-item" href="#">Plans</a>
+    </div>
+    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>AI<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Storage &amp; databases<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
+    <div class="d-nav-label">Protect &amp; connect</div>
+    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/></svg>Application security<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m7 7 3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg>Networking<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
+    <div class="d-nav-label">Manage account</div>
+    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+    <div class="d-sidebar-foot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></div>
+  </nav>
+
+  <!-- ===== main + right rail ===== -->
+  <div class="d-main with-rail">
+    <main class="d-content">
+      <div class="d-page-head">
+        <div>
+          <h1 class="d-title">Functions <span class="d-docs">View docs</span></h1>
+          <p class="d-desc">Build &amp; deploy serverless functions, sites, and full-stack applications.</p>
+        </div>
+        <div class="d-actions"><a class="d-btn primary" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Create application</a></div>
+      </div>
+
+      <div class="d-toolbar">
+        <label class="d-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input placeholder="Search applications"></label>
+        <span class="seg">Show all<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg></span>
+        <span class="seg">Last modified<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg></span>
+        <span class="refresh"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2M21 4v5h-5M3 20v-5h5"/></svg></span>
+      </div>
+
+      <div class="d-item">
+        <div class="d-item-main">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 4-6 8 6 8M15 4l6 8-6 8"/></svg>
+          <div><div class="d-item-name">checkout-api</div><a class="d-item-sub" href="#">checkout-api.acme.nimbus.dev</a></div>
+          <div class="d-item-meta"><span>18h ago</span><button class="d-icon-btn" aria-label="More"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button></div>
+        </div>
+        <div class="d-item-foot"><a href="#" style="display:inline-flex;align-items:center;gap:4px">View deployments <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><span class="stats"><span><b>4.2k</b> requests</span><span><b>0.8</b> ms</span></span></div>
+      </div>
+      <div class="d-item">
+        <div class="d-item-main">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 4-6 8 6 8M15 4l6 8-6 8"/></svg>
+          <div><div class="d-item-name">image-resizer</div><a class="d-item-sub" href="#">image-resizer.acme.nimbus.dev</a></div>
+          <div class="d-item-meta"><span>2mo ago</span><button class="d-icon-btn" aria-label="More"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button></div>
+        </div>
+        <div class="d-item-foot"><a href="#" style="display:inline-flex;align-items:center;gap:4px">View deployments <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><span class="stats"><span>— requests</span></span></div>
+      </div>
+      <div class="d-item">
+        <div class="d-item-main">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+          <div><div class="d-item-name">marketing-site</div><span class="muted" style="font-size:13px">marketing-site.pages.nimbus.dev</span></div>
+          <div class="d-item-meta"><span>3mo ago</span><button class="d-icon-btn" aria-label="More"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button></div>
+        </div>
+        <div class="d-item-foot"><span>No Git connection</span></div>
+      </div>
+
+      <div class="d-pager"><span class="left">Showing 1-3 of 24 <i class="vr"></i> Per page: <span class="d-select">10 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg></span></span><span class="d-pages"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg></span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span><span class="on">1</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 17 5-5-5-5M6 17l5-5-5-5"/></svg></span></span></div>
+
+      <!-- analytics -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:44px 0 14px">
+        <h2 style="font-size:16px;font-weight:600">Analytics</h2>
+        <div class="d-actions"><span class="d-select">▦ Last 24 hours</span></div>
+      </div>
+      <div class="d-stats" style="--n:2;margin-bottom:12px">
+        <div class="d-stat"><div class="label">Total requests</div><div class="value">2.91k <span class="d-delta down">↘ 14.9%</span></div><svg class="spark" data-points="2,3,2,1,9,2,2,3,2,14,3,2,2,4,2,2,12,2,3,2,2,3,18,2,2,3,2,11,2,2"></svg></div>
+        <div class="d-stat"><div class="label">Function invocations</div><div class="value">3.8k <span class="d-delta">↗ 0.5%</span></div><svg class="spark" data-points="10,11,10,16,11,10,18,12,10,14,11,10,12,10,11,13,10,11,10,12,11,10,13,10,11,10,12,11,10,30"></svg></div>
+      </div>
+      <div class="d-stats" style="--n:4">
+        <div class="d-stat"><div class="label">Errors</div><div class="value">0</div><svg class="spark" data-empty></svg><span class="nodata">No data</span></div>
+        <div class="d-stat"><div class="label">Cache hit rate</div><div class="value">0.07% <span class="d-delta">↗ 135.1%</span></div><svg class="spark" data-points="0,0,0,0,0,0,0,30,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0"></svg></div>
+        <div class="d-stat"><div class="label">CPU time P90</div><div class="value">10 ms <span class="d-delta">↘ 2.3%</span></div><svg class="spark" data-points="9,10,9,11,10,9,10,22,10,9,11,10,10,20,10,9,10,9,8,9,8,9,9,10"></svg></div>
+        <div class="d-stat"><div class="label">Build minutes</div><div class="value">0</div><svg class="spark" data-empty></svg><span class="nodata">No data</span></div>
+      </div>
+    </main>
+
+    <aside class="d-rail">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-weight:600">Usage</b><span class="d-actions"><span class="muted" style="font-size:13px">Today ⌄</span><a class="d-btn primary sm" style="height:26px" href="#">Upgrade</a></span></div>
+        <div class="d-row-list" style="margin-top:14px;font-size:13px">
+          <div style="display:flex;justify-content:space-between;padding:10px 0"><span class="muted">◌ Requests today</span><b style="font-weight:500">1,380 / 100,000</b></div>
+          <div style="display:flex;justify-content:space-between;padding:10px 0"><span class="muted">◌ Log events today</span><b style="font-weight:500">3,387 / 200,000</b></div>
+        </div>
+        <a class="link" style="display:inline-block;margin-top:12px;font-size:13px;text-decoration:none;font-weight:500" href="#">Request limit increase</a>
+      </div>
+      <div class="d-card">
+        <div class="d-card-body">
+          <div style="font-weight:500;margin-bottom:14px">Account details</div>
+          <dl class="d-kv" style="margin:0"><dt>Account ID</dt><dd class="mono" style="font-size:12px">8f3a91c02be4471d9a</dd><dt>Subdomain</dt><dd>acme.nimbus.dev</dd></dl>
+        </div>
+      </div>
+      <div class="d-card">
+        <div class="d-card-body">
+          <div style="font-weight:500">Access control</div>
+          <p class="muted" style="font-size:13px;margin:8px 0 14px">Require sign-in before anyone can reach preview deployments on this account.</p>
+          <a class="d-btn sm block" href="#">Set up access</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="d-footer"><a href="#">Support</a><a href="#">System Status</a><a href="#">Careers</a><a href="#">Terms of Use</a><a href="#">Report Security Issues</a><a href="#">Privacy Policy</a><span>© 2026 Nimbus, Inc.</span></footer>
+</div>
+
+<script>
+/* >>> PASTE assets/dash.js HERE <<< */
+</script>
+</body>
+</html>
