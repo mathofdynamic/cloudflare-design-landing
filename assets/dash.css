@@ -17,14 +17,14 @@
   --d-text-2: #a3a3a3;      /* descriptions, secondary */
   --d-text-3: #737373;      /* placeholders, axis labels, disabled */
   --d-brand: #1d63ed;       /* primary actions (blue, NOT orange) */
-  --d-brand-hover: #2f73f5;
-  --d-link: #5aa2ff;
+  --d-brand-hover: color-mix(in oklab, var(--d-brand) 88%, white);
+  --d-link: color-mix(in oklab, var(--d-brand) 62%, white);
   --d-info-bg: #08112a;  --d-info-line: #12254d;  --d-info-text: #5aa2ff;
   --d-success: #22c55e;  --d-warn: #f5a524;  --d-danger: #ef4444;
-  --d-chart: #3b82f6;       /* line/area charts */
-  --d-chart-fill: rgba(59,130,246,.12);
+  --d-chart: color-mix(in oklab, var(--d-brand) 82%, white);   /* line/area charts follow the action colour */
+  --d-chart-fill: color-mix(in oklab, var(--d-brand) 13%, transparent);
   --d-chart-2: #a197f0;     /* bars / second series */
-  --d-logo: #f6821f;        /* the only orange: logo mark */
+  --d-logo: #f6821f;        /* brand colour: logo mark (set in the template BRAND block) */
   --d-radius: 8px;
   --d-radius-sm: 6px;
   --d-font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -36,8 +36,8 @@
 html.light {
   --d-canvas: #fafafa; --d-surface: #ffffff; --d-surface-2: #f5f5f5; --d-surface-3: #ebebeb;
   --d-line: #e8e8e8; --d-line-2: #dcdcdc; --d-text: #171717; --d-text-2: #5f5f5f; --d-text-3: #8f8f8f;
-  --d-brand: #1d63ed; --d-link: #1d4ed8; --d-info-bg: #eef4ff; --d-info-line: #d3e2ff; --d-info-text: #1d4ed8;
-  --d-chart-fill: rgba(59,130,246,.10);
+  --d-link: color-mix(in oklab, var(--d-brand) 80%, black); --d-info-bg: #eef4ff; --d-info-line: #d3e2ff; --d-info-text: #1d4ed8;
+  --d-chart-fill: color-mix(in oklab, var(--d-brand) 10%, transparent);
   color-scheme: light;
 }
 

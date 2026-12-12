@@ -3,12 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>API tokens · Nimbus dashboard</title>
+<title>API tokens · Acme</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* >>> PASTE assets/dash.css HERE (whole file, unchanged) <<< */
+</style>
+<style>
+/* BRAND: --d-logo = brand colour (logo mark). --d-brand = action colour (buttons, tabs, links, charts): use the brand
+   colour if it is saturated and reads on near-black (blues, purples, teals, greens); keep the default blue for warm brands.
+   Add class="light" to <html> for the light theme. */
+:root { --d-logo: #ff5e1f; --d-brand: #1d63ed; }
 </style>
 </head>
 <body>
@@ -16,8 +22,8 @@
 
   <!-- ===== brand + account switcher (top-left) ===== -->
   <div class="d-brandbar">
-    <svg class="logo" viewBox="0 0 34 18" fill="currentColor"><rect x="0" y="4" width="22" height="14" rx="7"/><rect x="15" y="8" width="19" height="10" rx="5" opacity=".75"/></svg>
-    <div class="d-account">Default account (8f3…)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg></div>
+    <svg class="logo" viewBox="0 0 34 18" fill="currentColor" style="color:var(--d-logo)"><rect x="0" y="4" width="22" height="14" rx="7"/><rect x="15" y="8" width="19" height="10" rx="5" opacity=".75"/></svg>
+    <div class="d-account">Acme workspace<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg></div>
   </div>
 
   <!-- ===== top bar ===== -->
@@ -34,26 +40,26 @@
   <!-- ===== sidebar ===== -->
   <nav class="d-sidebar">
     <div class="d-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Quick search...<kbd>Ctrl K</kbd></div>
-    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Account home</a>
+    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
     <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>Recents<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
-    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Domains<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
-    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Observability <span class="d-badge">New</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
-    <div class="d-nav-label">Build</div>
-    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Compute<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
+    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Inbox<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Insights <span class="d-badge">New</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
+    <div class="d-nav-label">Workspace</div>
+    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Work<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
     <div class="d-nav-sub">
-      <a class="d-nav-item on" href="#">Functions</a>
-      <a class="d-nav-item" href="#">Observability</a>
-      <a class="d-nav-item" href="#">Containers</a>
-      <a class="d-nav-item" href="#">Queues</a>
-      <a class="d-nav-item" href="#">Workflows</a>
-      <a class="d-nav-item" href="#">VPC <span class="d-badge">Beta</span></a>
-      <a class="d-nav-item" href="#">Plans</a>
+      <a class="d-nav-item on" href="#">Projects</a>
+      <a class="d-nav-item" href="#">Approvals</a>
+      <a class="d-nav-item" href="#">Requests</a>
+      <a class="d-nav-item" href="#">Calendar</a>
+      <a class="d-nav-item" href="#">Automations</a>
+      <a class="d-nav-item" href="#">Templates <span class="d-badge">Beta</span></a>
+      <a class="d-nav-item" href="#">Archive</a>
     </div>
-    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>AI<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
-    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Storage &amp; databases<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
-    <div class="d-nav-label">Protect &amp; connect</div>
-    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/></svg>Application security<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
-    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m7 7 3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg>Networking<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Reports<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Files<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
+    <div class="d-nav-label">Organisation</div>
+    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/></svg>People<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m7 7 3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg>Integrations<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
     <div class="d-nav-label">Manage account</div>
     <a class="d-nav-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
     <div class="d-sidebar-foot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></div>
@@ -62,7 +68,7 @@
   <!-- ===== main + right rail ===== -->
   <div class="d-main"><main class="d-content"><div class="d-page-head"><div><h1 class="d-title">Account home</h1><p class="d-desc">Pick up where you left off.</p></div></div></main></div>
 
-  <footer class="d-footer"><a href="#">Support</a><a href="#">System Status</a><a href="#">Careers</a><a href="#">Terms of Use</a><a href="#">Report Security Issues</a><a href="#">Privacy Policy</a><span>© 2026 Nimbus, Inc.</span></footer>
+  <footer class="d-footer"><a href="#">Help</a><a href="#">Status</a><a href="#">Changelog</a><a href="#">Terms</a><a href="#">Privacy</a><span>© 2026 Acme, Inc.</span></footer>
 </div>
 
 <!-- ===== settings modal (over the dimmed dashboard) ===== -->
@@ -75,14 +81,14 @@
       <div class="d-nav-sub"><a class="d-nav-item on" href="#">API tokens</a><a class="d-nav-item" href="#">API keys</a></div>
       <a class="d-nav-item" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/></svg>Authentication</a><a class="d-nav-item" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"/></svg>Active sessions</a>
     </div>
-    <div class="group"><div class="who">Account settings<span>Default account (8f3a91)</span></div>
+    <div class="group"><div class="who">Account settings<span>Acme workspace</span></div>
       <a class="d-nav-item" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/></svg>General</a><a class="d-nav-item" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M17 11a3 3 0 1 0 0-6M21 20a6 6 0 0 0-4-5.6"/></svg>Members<svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a><a class="d-nav-item" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3zM3 10h18"/></svg>Billing</a><a class="d-nav-item" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v18H7zM10 8h4M10 12h4M10 16h2"/></svg>Audit logs</a><a class="d-nav-item" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0M12 18l4-6"/></svg>Limits</a>
     </div>
   </nav>
   <div class="d-modal-body">
     <div class="d-page-head">
       <div><h1 class="d-title">API tokens <span class="d-docs">View docs</span></h1>
-        <p class="d-desc">Limit access to specific resources and permissions with API tokens. Use <a class="link" href="#">Account API tokens</a> if you prefer credentials that are not tied to a user.</p></div>
+        <p class="d-desc">Give scripts and integrations scoped access to your workspace. Each token only has the permissions you grant it.</p></div>
       <div class="d-actions"><a class="d-btn primary" href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Create token</a></div>
     </div>
     <div class="d-toolbar">
@@ -91,7 +97,7 @@
     </div>
     <div class="d-table-wrap"><table class="d-table">
       <tr><th>Name<i class="d-sort"></i></th><th>Value</th><th>Permissions</th><th>Last used<i class="d-sort"></i></th><th>Created<i class="d-sort"></i></th><th>Modified<i class="d-sort"></i></th></tr>
-      <tr><td class="strong"><span class="d-dot"></span>&nbsp;&nbsp;deploy-ci</td><td class="dim">—</td><td>Account.Workers Scripts, Account.D1<span class=d-plus>+3</span></td><td class=dim>—</td><td>5mo ago</td><td>5mo ago</td></tr><tr><td class="strong"><span class="d-dot"></span>&nbsp;&nbsp;analytics-reader</td><td class="dim">—</td><td>Account.Analytics</td><td>2d ago</td><td>10mo ago</td><td>10mo ago</td></tr><tr><td class="strong"><span class="d-dot"></span>&nbsp;&nbsp;terraform</td><td class="dim">—</td><td>Zone.DNS, Account.Access: Users<span class=d-plus>+112</span></td><td>9mo ago</td><td>1y ago</td><td>10mo ago</td></tr><tr><td class="strong"><span class="d-dot"></span>&nbsp;&nbsp;edit-workers</td><td class="dim">—</td><td>Zone.Workers Routes, User.Memberships<span class=d-plus>+12</span></td><td>1h ago</td><td>1y ago</td><td>1y ago</td></tr><tr><td class="strong"><span class="d-dot off"></span>&nbsp;&nbsp;local-dev</td><td class="dim">—</td><td>Account.Workers AI</td><td class=dim>—</td><td>1y ago</td><td>1y ago</td></tr><tr><td class="strong"><span class="d-dot off"></span>&nbsp;&nbsp;legacy-backup</td><td class="dim">—</td><td>Account.Storage</td><td class=dim>—</td><td>2y ago</td><td>2y ago</td></tr>
+      <tr><td class="strong"><span class="d-dot"></span>&nbsp;&nbsp;ci-pipeline</td><td class="dim">—</td><td>Projects: Edit, Files: Read<span class=d-plus>+3</span></td><td class=dim>—</td><td>5mo ago</td><td>5mo ago</td></tr><tr><td class="strong"><span class="d-dot"></span>&nbsp;&nbsp;reporting-export</td><td class="dim">—</td><td>Reports: Read</td><td>2d ago</td><td>10mo ago</td><td>10mo ago</td></tr><tr><td class="strong"><span class="d-dot"></span>&nbsp;&nbsp;crm-sync</td><td class="dim">—</td><td>Contacts: Edit, People: Read<span class=d-plus>+12</span></td><td>9mo ago</td><td>1y ago</td><td>10mo ago</td></tr><tr><td class="strong"><span class="d-dot"></span>&nbsp;&nbsp;zapier</td><td class="dim">—</td><td>Requests: Edit, Approvals: Edit<span class=d-plus>+4</span></td><td>1h ago</td><td>1y ago</td><td>1y ago</td></tr><tr><td class="strong"><span class="d-dot off"></span>&nbsp;&nbsp;local-dev</td><td class="dim">—</td><td>Projects: Read</td><td class=dim>—</td><td>1y ago</td><td>1y ago</td></tr><tr><td class="strong"><span class="d-dot off"></span>&nbsp;&nbsp;legacy-backup</td><td class="dim">—</td><td>Files: Read</td><td class=dim>—</td><td>2y ago</td><td>2y ago</td></tr>
     </table></div>
     <div class="d-pager"><span class="left">Showing 1-6 of 6 <i class="vr"></i> Per page: <span class="d-select">20 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg></span></span><span class="d-pages"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg></span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span><span class="on">1</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m13 17 5-5-5-5M6 17l5-5-5-5"/></svg></span></span></div>
   </div>

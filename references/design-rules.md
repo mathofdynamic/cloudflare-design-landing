@@ -1,5 +1,7 @@
 # Design rules: the measured spec
 
+> **How to read this file.** These are the measured values of the reference design (Cloudflare, 2026). They define the *direction*: proportions, rhythm, type scale, component anatomy. When you build for a brand, every mention of "orange"/`#ff5e1f` means **the brand accent** (`--cf-accent`), every example of copy or product (CDN, Workers, "335+ cities") is the reference's content, not yours, and the imagery rules translate to "explain the user's product in this drawing style".
+
 Measured from computed styles and 1440px screenshots of ~130 cloudflare.com marketing pages (homepage, ~70 product pages, solutions, plans, resource/form pages, careers, events, partners, legal), December 2026. Values here are already encoded in `assets/cf.css`; this file explains them so you can extend the system without breaking it.
 
 ## 1. Character
