@@ -105,10 +105,16 @@ h1, h2, h3, h4, p { margin: 0; }
 .d-btn:hover { background: var(--d-surface-2); }
 .d-btn svg { width: 15px; height: 15px; }
 .d-btn.sm { height: 30px; padding: 0 10px; font-size: 13px; border-radius: var(--d-radius-sm); }
-.d-btn.primary { background: var(--d-brand); border-color: var(--d-brand); color: #fff; }
-.d-btn.primary:hover { background: var(--d-brand-hover); }
+/* Filled buttons: a slight top-to-bottom gradient of the brand colour, a 1px light line on the top edge,
+   a darker bottom edge and a small shadow under the label. Measured on the reference: #1a72f7 at top, #005ced at bottom. */
+.d-btn.primary, .d-btn.danger { --_c: var(--d-brand); color: #fff; border-color: color-mix(in oklab, var(--_c) 82%, black);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--_c) 90%, white) 0%, var(--_c) 55%, color-mix(in oklab, var(--_c) 92%, black) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 1px 2px rgba(0, 0, 0, .25);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .28); }
+.d-btn.primary:hover, .d-btn.danger:hover { background: linear-gradient(180deg, color-mix(in oklab, var(--_c) 84%, white) 0%, color-mix(in oklab, var(--_c) 94%, white) 55%, var(--_c) 100%); }
+.d-btn.primary:active, .d-btn.danger:active { background: color-mix(in oklab, var(--_c) 92%, black); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .3); }
 .d-btn.ghost { background: transparent; border-color: transparent; }
-.d-btn.danger { background: var(--d-danger); border-color: var(--d-danger); color: #fff; }
+.d-btn.danger { --_c: var(--d-danger); }
 .d-btn.block { width: 100%; }
 .d-icon-btn { width: 30px; height: 30px; padding: 0; display: inline-grid; place-items: center; border-radius: var(--d-radius-sm); border: 0; background: transparent; color: var(--d-text-2); cursor: pointer; }
 .d-icon-btn:hover { background: var(--d-surface-2); color: var(--d-text); }

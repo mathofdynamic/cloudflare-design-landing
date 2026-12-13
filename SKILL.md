@@ -14,6 +14,8 @@ This skill gives any product a proven, high-quality design direction. It borrows
 | A screen **inside a logged-in product**: dashboard, console, admin, settings, analytics, billing, lists/detail of the user's records, onboarding wizard, internal tool | **Dashboard** | `references/dashboard.md`, `assets/dash.css`, `assets/dash.js`, `assets/template-dashboard.html` (lists, overviews, detail pages), `assets/template-settings.html` (settings) |
 | Both | Both | Separate files, each with its own stylesheet. Never mix `cf.css` and `dash.css`. |
 
+Buttons differ by mode. Marketing filled buttons are **flat** accent pills. Dashboard primary buttons are **slightly raised**: a subtle gradient of the action colour, a light top edge and a small shadow under the label (built into `.d-btn.primary`; don't flatten it).
+
 If ambiguous: sign-in state, account data, tables of the user's records or settings means Dashboard. Anything addressed to a prospective customer means Marketing.
 
 ## Step 1: the brand brief (write it down before building)
