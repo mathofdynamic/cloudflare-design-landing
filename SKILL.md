@@ -14,7 +14,7 @@ This skill gives any product a proven, high-quality design direction. It borrows
 | A screen **inside a logged-in product**: dashboard, console, admin, settings, analytics, billing, lists/detail of the user's records, onboarding wizard, internal tool | **Dashboard** | `references/dashboard.md`, `assets/dash.css`, `assets/dash.js`, `assets/template-dashboard.html` (lists, overviews, detail pages), `assets/template-settings.html` (settings) |
 | Both | Both | Separate files, each with its own stylesheet. Never mix `cf.css` and `dash.css`. |
 
-Buttons differ by mode. Marketing filled buttons are **flat** accent pills. Dashboard primary buttons are **slightly raised**: a subtle gradient of the action colour, a light top edge and a small shadow under the label (built into `.d-btn.primary`; don't flatten it).
+Filled buttons in both modes are **slightly raised**: a subtle top-to-bottom gradient of the brand colour, a 1px light top edge, a darker border and a small shadow under the white label. It is built into `.cf-btn-primary` / `.cf-btn-ghost-accent` and `.d-btn.primary` / `.danger`; never restyle them with a flat `background:`. White, secondary and outline buttons stay flat with no text shadow.
 
 If ambiguous: sign-in state, account data, tables of the user's records or settings means Dashboard. Anything addressed to a prospective customer means Marketing.
 
@@ -98,7 +98,7 @@ Other page types (about, careers, event, docs hub): same frame and type system. 
 - Accent panels: solid accent, white text, fine dot texture, light glow from the bottom centre. Two per homepage (hero + final CTA), one (final CTA) on other pages.
 
 **Buttons and controls**
-- All buttons are pills. Primary = accent fill; secondary = white + hairline; on accent panels = white pill + lighter ghost pill (`.cf-btn-ghost-accent`). Heights 50 (hero/CTA), 38 (header/cards).
+- All buttons are pills. Primary = accent fill with the subtle raised gradient and label text-shadow (from `cf.css`); secondary = white + hairline; on accent panels = white pill + lighter ghost pill (`.cf-btn-ghost-accent`). Heights 50 (hero/CTA), 38 (header/cards).
 - Header: fixed 72px, white, logo left, 3–5 nav items centred, outlined pill actions right, dashed line beneath.
 - Plan cells use `.cf-plan` so buttons align. Inputs are 40px, 6px radius, labels above with an accent `*`.
 

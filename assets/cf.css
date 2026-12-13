@@ -120,14 +120,22 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .cf-btn.sm { height: 38px; padding: 0 12px; }
 .cf-btn.icon { width: 38px; height: 38px; padding: 0; }
-.cf-btn-primary { background: var(--cf-accent); border-color: var(--cf-accent); color: #fff; }
-.cf-btn-primary:hover { background: var(--cf-accent-2); }
+/* Filled pills are slightly raised: a subtle gradient of the accent, a 1px light top edge, a darker border
+   and a small shadow under the white label. All derived from --cf-accent, so any brand colour works. */
+.cf-btn-primary { color: #fff; border-color: color-mix(in oklab, var(--cf-accent) 85%, black);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--cf-accent) 88%, white) 0%, var(--cf-accent) 55%, color-mix(in oklab, var(--cf-accent) 93%, black) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 1px 2px rgba(0, 0, 0, .14);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .22); }
+.cf-btn-primary:hover { background: linear-gradient(180deg, color-mix(in oklab, var(--cf-accent) 82%, white) 0%, color-mix(in oklab, var(--cf-accent) 94%, white) 55%, var(--cf-accent) 100%); }
+.cf-btn-primary:active { background: color-mix(in oklab, var(--cf-accent) 92%, black); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .25); }
 .cf-btn-secondary { background: #fff; border-color: var(--cf-line); color: var(--cf-fg); }
 .cf-btn-secondary:hover { border-color: #e0e0e0; background: var(--cf-bg-3); }
 .cf-btn-outline { background: transparent; border-color: var(--cf-line); color: var(--cf-fg); }
 /* on top of an orange panel */
 .cf-btn-white { background: #fff; border-color: #fff; color: #1f1f1f; }
-.cf-btn-ghost-accent, .cf-btn-ghost-orange { background: var(--cf-accent-2); border-color: rgba(255, 255, 255, .1); color: #fff; }
+.cf-btn-ghost-accent, .cf-btn-ghost-orange { color: #fff; border-color: rgba(255, 255, 255, .14);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--cf-accent-2) 90%, white), var(--cf-accent-2) 60%, color-mix(in oklab, var(--cf-accent-2) 95%, black));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2); text-shadow: 0 1px 1px rgba(0, 0, 0, .2); }
 
 /* ---------- page frame: 1200px column with dashed rails ---------- */
 .cf-page { padding-top: var(--cf-header); }
